@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio | FlipPlay</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./config.js" defer></script>
+  <script src="./api-client.js" defer></script>
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi Creator Studio">
+      <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+      <div class="account-nav">
+        <a class="button button-outline" href="./index.html">Lihat katalog</a>
+        <button id="logoutButton" class="button button-primary" type="button">Keluar</button>
+      </div>
+    </nav>
+  </header>
+  <main class="content-shell studio-page">
+    <div class="studio-heading">
+      <div>
+        <span class="eyebrow">RUANG KREATOR</span>
+        <h1>Creator Studio</h1>
+        <p>Kelola konten FlipPlay langsung dari katalog.</p>
+      </div>
+      <div class="studio-user"><span class="live-dot"></span><span id="creatorName">Memeriksa sesi...</span></div>
+    </div>
+
+    <div class="studio-layout">
+      <section class="form-panel studio-form-panel">
+        <span class="panel-number">KONTEN</span>
+        <h2 id="formHeading">Tambahkan konten</h2>
+        <p class="panel-copy">Field bertanda * wajib diisi. Sampul: JPG, PNG, atau WEBP, maksimal 10 MB.</p>
+        <form id="mediaForm" novalidate>
+          <label class="field-label" for="mediaTitle">Judul *</label>
+          <input class="form-control" id="mediaTitle" name="title" type="text" maxlength="255" required>
+          <p class="field-error" data-error-for="title"></p>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="mediaType">Kategori *</label>
+              <select class="form-control" id="mediaType" name="type" required>
+                <option value="anime">Anime</option>
+                <option value="drama">Drama</option>
+                <option value="manga">Manga</option>
+                <option value="novel">Light Novel</option>
+              </select>
+              <p class="field-error" data-error-for="type"></p>
+            </div>
+            <div>
+              <label class="field-label" for="mediaYear">Tahun *</label>
+              <input class="form-control" id="mediaYear" name="year" type="number" min="1" max="65535" required>
+              <p class="field-error" data-error-for="year"></p>
+            </div>
+          </div>
+
+          <label class="field-label" for="mediaGenre">Genre</label>
+          <input class="form-control" id="mediaGenre" name="genre" type="text" maxlength="100" placeholder="Fantasy, Adventure">
+          <p class="field-error" data-error-for="genre"></p>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="mediaEpisodes">Jumlah episode</label>
+              <input class="form-control" id="mediaEpisodes" name="episodes" type="number" min="1" max="65535">
+              <p class="field-error" data-error-for="episodes"></p>
+            </div>
+            <div>
+              <label class="field-label" for="mediaAuthor">Penulis / kreator</label>
+              <input class="form-control" id="mediaAuthor" name="author" type="text" maxlength="255">
+              <p class="field-error" data-error-for="author"></p>
+            </div>
+          </div>
+
+          <label class="field-label" for="mediaDescription">Deskripsi</label>
+          <textarea class="form-control" id="mediaDescription" name="description" rows="4" placeholder="Ceritakan sedikit tentang konten ini..."></textarea>
+          <p class="field-error" data-error-for="description"></p>
+
+          <label class="field-label" for="mediaThumbnail">Sampul</label>
+          <input class="form-control file-control" id="mediaThumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="field-error" data-error-for="thumbnail"></p>
+          <p id="currentThumbnail" class="form-hint"></p>
+
+          <div class="form-actions">
+            <button id="submitMedia" class="button button-primary" type="submit">Simpan konten</button>
+            <button id="cancelEdit" class="button button-quiet" type="button" hidden>Batal edit</button>
+          </div>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="studio-list-panel">
+        <div class="list-heading">
+          <div>
+            <span class="panel-number">KATALOG</span>
+            <h2>Kontenmu</h2>
+          </div>
+          <button id="refreshMedia" class="button button-quiet" type="button">Muat ulang</button>
+        </div>
+        <p id="studioStatus" class="status-message" aria-live="polite">Memuat konten...</p>
+        <div id="studioMediaGrid" class="studio-media-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+    <p>Creator Studio</p>
+    <span>© 2026 FlipPlay</span>
+  </footer>
+</body>
+</html>

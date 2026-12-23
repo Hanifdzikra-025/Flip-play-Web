@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelajahi anime, drama, manga, dan novel di FlipPlay.">
+  <title>FlipPlay — Temukan cerita favoritmu</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./config.js" defer></script>
+  <script src="./api-client.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+      <div class="nav-links">
+        <a class="active" href="./index.html">Beranda</a>
+        <a href="#catalog">Jelajahi</a>
+        <a href="./api.html">The Vibe Grid</a>
+      </div>
+      <div id="accountNav" class="account-nav">
+        <a class="button button-outline" href="./auth.html">Masuk / Daftar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-shell">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> CERITA UNTUK SETIAP MOOD</span>
+        <h1>Temukan dunia<br>yang <span>kamu suka.</span></h1>
+        <p>Jelajahi anime, drama, manga, dan novel pilihan. Satu tempat untuk semua cerita favoritmu.</p>
+        <a class="button button-primary" href="#catalog">Jelajahi katalog <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span>✦</span> Pilih cerita, temukan vibe-mu.</div>
+      </div>
+      <div class="hero-art">
+        <img src="./images/hero.jpg" alt="Ilustrasi hiburan FlipPlay">
+        <div class="hero-sticker"><span>YOUR NEXT</span><strong>FAVORITE<br>STORY</strong><span>IS WAITING ↗</span></div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="category-strip" aria-label="Kategori konten">
+      <a href="./category.html?category=anime"><span class="category-icon">✦</span><span>Anime</span><span class="category-arrow">↗</span></a>
+      <a href="./category.html?category=drama"><span class="category-icon">◈</span><span>Drama</span><span class="category-arrow">↗</span></a>
+      <a href="./category.html?category=manga"><span class="category-icon">▤</span><span>Manga</span><span class="category-arrow">↗</span></a>
+      <a href="./category.html?category=novel"><span class="category-icon">✎</span><span>Light Novel</span><span class="category-arrow">↗</span></a>
+    </section>
+
+    <section id="catalog" class="catalog-section content-shell">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PILIHAN BUATMU</span>
+          <h2>Jelajahi katalog</h2>
+          <p>Konten terbaru langsung dari katalog FlipPlay.</p>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="catalogSearch" type="search" placeholder="Cari judul..." autocomplete="off">
+        </label>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter kategori">
+        <button class="filter-chip is-active" type="button" data-type="all" aria-pressed="true">Semua</button>
+        <button class="filter-chip" type="button" data-type="anime" aria-pressed="false">Anime</button>
+        <button class="filter-chip" type="button" data-type="drama" aria-pressed="false">Drama</button>
+        <button class="filter-chip" type="button" data-type="manga" aria-pressed="false">Manga</button>
+        <button class="filter-chip" type="button" data-type="novel" aria-pressed="false">Light Novel</button>
+      </div>
+
+      <p id="catalogStatus" class="status-message" aria-live="polite">Memuat katalog...</p>
+      <div id="mediaGrid" class="media-grid" aria-label="Katalog media"></div>
+    </section>
+
+    <section class="vibe-banner content-shell">
+      <div>
+        <span class="eyebrow">BUTUH REKOMENDASI?</span>
+        <h2>Temukan anime sesuai vibe-mu.</h2>
+        <p>Jelajahi pilihan berdasarkan suasana hati di The Vibe Grid.</p>
+      </div>
+      <a class="button button-light" href="./api.html">Buka The Vibe Grid <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+    <p>Temukan cerita. Ikuti vibe-mu.</p>
+    <span>© 2026 FlipPlay</span>
+  </footer>
+</body>
+</html>

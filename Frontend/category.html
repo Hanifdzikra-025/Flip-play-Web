@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategori | FlipPlay</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./config.js" defer></script>
+  <script src="./api-client.js" defer></script>
+  <script src="./category.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+      <a class="button button-outline" href="./index.html#catalog">Kembali ke katalog</a>
+    </nav>
+  </header>
+  <main class="content-shell category-page">
+    <a class="back-link" href="./index.html#catalog">← Kembali ke beranda</a>
+    <span class="eyebrow">JELAJAHI FLIPPLAY</span>
+    <h1 id="categoryTitle">Memuat kategori...</h1>
+    <p id="categorySource" class="page-intro"></p>
+    <label class="search-box category-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Cari judul..." autocomplete="off">
+    </label>
+    <p id="statusMessage" class="status-message" aria-live="polite">Memuat daftar...</p>
+    <section id="contentGrid" class="media-grid" aria-label="Daftar kategori"></section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+    <p>Temukan cerita. Ikuti vibe-mu.</p>
+    <span>© 2026 FlipPlay</span>
+  </footer>
+</body>
+</html>

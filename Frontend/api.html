@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Vibe Grid | FlipPlay</title>
+  <link href="./output.css" rel="stylesheet">
+  <style>
+    .synopsis {
+      display: -webkit-box;
+      overflow: hidden;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+
+    .synopsis.is-expanded {
+      display: block;
+      line-clamp: unset;
+      -webkit-line-clamp: unset;
+    }
+  </style>
+  <script src="./api.js" defer></script>
+</head>
+<body class="min-h-screen bg-background text-text">
+  <header class="border-b border-slate-700 p-5">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between">
+      <a href="./index.html" class="text-2xl font-bold text-primary">
+        FlipPlay
+      </a>
+      <a href="./index.html" class="text-muted hover:text-text">
+        Kembali ke Home
+      </a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-10">
+    <section class="mb-8">
+      <p class="mb-2 font-semibold text-primary">DISCOVER YOUR NEXT VIBE</p>
+      <h1 class="mb-3 text-4xl font-bold">The Vibe Grid</h1>
+      <p class="text-muted">
+        Temukan anime sesuai suasana hatimu.
+      </p>
+    </section>
+
+    <section class="mb-8">
+      <label for="searchInput" class="mb-2 block font-semibold">
+        Cari anime
+      </label>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Ketik judul anime..."
+        class="w-full rounded-xl border border-slate-600 bg-surface p-4 outline-none focus:border-primary"
+      >
+    </section>
+
+    <section class="mb-8">
+      <h2 class="mb-4 text-xl font-bold">Pilih Vibe</h2>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-vibe="all" aria-pressed="true" class="rounded-full bg-primary px-5 py-3 font-semibold">
+          All Anime
+        </button>
+        <button type="button" data-vibe="energy" aria-pressed="false" class="rounded-full bg-surface px-5 py-3 hover:bg-primary">
+          High Energy
+        </button>
+        <button type="button" data-vibe="melancholy" aria-pressed="false" class="rounded-full bg-surface px-5 py-3 hover:bg-primary">
+          Melancholy
+        </button>
+        <button type="button" data-vibe="binge" aria-pressed="false" class="rounded-full bg-surface px-5 py-3 hover:bg-primary">
+          Binge Mode
+        </button>
+      </div>
+    </section>
+
+    <p id="statusMessage" class="mb-6 text-muted" aria-live="polite">
+      Memuat data anime...
+    </p>
+
+    <section
+      id="animeGrid"
+      class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      aria-label="Daftar anime"
+    ></section>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-700 p-6 text-center text-muted">
+    © 2026 FlipPlay — The Vibe Grid
+  </footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk atau Daftar | FlipPlay</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./config.js" defer></script>
+  <script src="./api-client.js" defer></script>
+  <script src="./auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="./index.html"><span class="brand-mark">F</span>FlipPlay</a>
+      <a class="back-link" href="./index.html">← Kembali ke beranda</a>
+    </nav>
+  </header>
+  <main class="auth-shell">
+    <div class="auth-intro">
+      <span class="eyebrow">SELAMAT DATANG DI FLIPPLAY</span>
+      <h1>Ceritamu berikutnya<br>dimulai di sini.</h1>
+      <p>Masuk untuk melanjutkan, atau buat akun baru untuk mulai menjelajahi katalog.</p>
+    </div>
+    <p id="authNotice" class="notice-banner" aria-live="polite" hidden></p>
+    <div class="auth-grid">
+      <section class="form-panel">
+        <span class="panel-number">01 / MASUK</span>
+        <h2>Senang bertemu lagi</h2>
+        <p class="panel-copy">Masuk ke akun FlipPlay-mu.</p>
+        <form id="loginForm" novalidate>
+          <label class="field-label" for="loginEmail">Email</label>
+          <input class="form-control" id="loginEmail" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" data-error-for="login-email"></p>
+          <label class="field-label" for="loginPassword">Password</label>
+          <input class="form-control" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          <p class="field-error" data-error-for="login-password"></p>
+          <button class="button button-primary button-wide" type="submit">Masuk</button>
+          <p id="loginStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="form-panel form-panel-highlight">
+        <span class="panel-number">02 / DAFTAR</span>
+        <h2>Buat akun baru</h2>
+        <p class="panel-copy">Daftar sebagai pengguna dan mulai menemukan cerita favoritmu.</p>
+        <form id="registerForm" novalidate>
+          <label class="field-label" for="registerName">Nama</label>
+          <input class="form-control" id="registerName" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" data-error-for="register-name"></p>
+          <label class="field-label" for="registerEmail">Email</label>
+          <input class="form-control" id="registerEmail" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" data-error-for="register-email"></p>
+          <label class="field-label" for="registerPassword">Password <span>min. 8 karakter</span></label>
+          <input class="form-control" id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="field-error" data-error-for="register-password"></p>
+          <label class="field-label" for="registerPasswordConfirmation">Ulangi password</label>
+          <input class="form-control" id="registerPasswordConfirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="field-error" data-error-for="register-password_confirmation"></p>
+          <button class="button button-light button-wide" type="submit">Buat akun</button>
+          <p id="registerStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
